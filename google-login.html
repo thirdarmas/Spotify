@@ -188,7 +188,7 @@
       <div class="left">
         <div class="spotify-logo"></div>
         <h1>Sign in</h1>
-        <p>to continue to <a href="#">Spotify</a></p>
+        <p>to continue to <a href="index.html">Spotify</a></p>
       </div>
       <div class="right">
         <div class="field" id="email-field">
@@ -196,11 +196,11 @@
           <label for="email">Email or phone</label>
         </div>
         <div class="error" id="email-error" role="alert"></div>
-        <a class="forgot" href="#">Forgot email?</a>
+        <a class="forgot" href="#" id="forgot-email">Forgot email?</a>
 
         <p class="legal">Before using this app, you can review Spotify’s <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</p>
         <div class="actions">
-          <button type="button" class="link-btn">Create account</button>
+          <button type="button" class="link-btn" id="create-account">Create account</button>
           <button type="submit" class="next">Next</button>
         </div>
       </div>
@@ -228,7 +228,7 @@
 
         <p class="legal">Before using this app, you can review Spotify’s <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</p>
         <div class="actions">
-          <button type="button" class="link-btn">Try another way</button>
+          <button type="button" class="link-btn" id="try-another-way">Try another way</button>
           <button type="submit" class="next">Next</button>
         </div>
       </div>
@@ -296,6 +296,23 @@
     stepEmail.hidden = false;
     password.value = '';
     email.focus();
+  });
+
+  document.getElementById('create-account').addEventListener('click', () => {
+    location.href = 'spotify-signup.html';
+  });
+
+  document.getElementById('try-another-way').addEventListener('click', () => {
+    stepPassword.hidden = true;
+    stepEmail.hidden = false;
+    password.value = '';
+    email.focus();
+  });
+
+  document.getElementById('forgot-email').addEventListener('click', event => {
+    event.preventDefault();
+    document.getElementById('email-error').textContent =
+      'Email recovery is not available in this local demo.';
   });
 </script>
 </body>

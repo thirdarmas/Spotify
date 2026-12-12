@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Apple Account</title>
+    <script src="script.js" defer></script>
     <style>
       * {
         box-sizing: border-box;
@@ -129,10 +130,17 @@
         border-radius: 10px;
         font-size: 16px;
         font-weight: 500;
+        cursor: not-allowed;
+      }
+      .continue:disabled {
+        background: #99c9f0;
+      }
+      .continue:not(:disabled) {
+        background: #0071e3;
         cursor: pointer;
       }
-      .continue:hover {
-        background: #7fb8ea;
+      .continue:not(:disabled):hover {
+        background: #0063c7;
       }
       footer {
         text-align: center;
@@ -144,6 +152,104 @@
       }
       footer a {
         color: #6e6e73;
+      }
+      .apple-email-step,
+      .apple-password-step {
+        width: 432px;
+        max-width: calc(100% - 32px);
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+      .apple-password-step[hidden] {
+        display: none;
+      }
+      .apple-email-step input,
+      .apple-email-step .continue,
+      .apple-email-step .note {
+        width: 100%;
+        max-width: none;
+      }
+      .apple-demo-notice {
+        margin: 0 0 18px;
+        color: #6e6e73;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .apple-credential-card {
+        overflow: hidden;
+        border: 1px solid #8e8e93;
+        border-radius: 12px;
+      }
+      .apple-credential-field {
+        position: relative;
+      }
+      .apple-credential-field + .apple-credential-field {
+        border-top: 1px solid #8e8e93;
+      }
+      .apple-credential-field label {
+        position: absolute;
+        top: 8px;
+        left: 16px;
+        color: #6e6e73;
+        font-size: 12px;
+      }
+      .apple-credential-field input {
+        display: block;
+        width: 100%;
+        max-width: none;
+        height: 54px;
+        margin: 0;
+        padding: 20px 16px 4px;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        color: #1d1d1f;
+        font-size: 16px;
+      }
+      .apple-credential-field input:focus {
+        outline: 2px solid #0071e3;
+        outline-offset: -2px;
+      }
+      .apple-forgot {
+        display: inline-block;
+        margin-top: 12px;
+        color: #06c;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .apple-signin {
+        width: 100%;
+        height: 40px;
+        margin-top: 48px;
+        border: 0;
+        border-radius: 8px;
+        background: #99c9f0;
+        color: #fff;
+        font: inherit;
+        cursor: not-allowed;
+      }
+      .apple-signin:disabled {
+        background: #99c9f0;
+      }
+      .apple-signin:not(:disabled) {
+        background: #0071e3;
+        cursor: pointer;
+      }
+      .apple-signin:not(:disabled):hover {
+        background: #0063c7;
+      }
+      .apple-status {
+        margin: 12px 0 0;
+        color: #6e6e73;
+        font-size: 13px;
+        line-height: 1.4;
       }
     </style>
   </head>
@@ -171,27 +277,64 @@
         </svg>
       </div>
       <p class="lead">Use your Apple Account to sign in to Spotify.</p>
-      <input type="text" placeholder="Email or Phone Number" />
-      <div class="note">
-        <svg viewBox="0 0 24 24">
-          <circle cx="8.5" cy="9" r="3.2" fill="#0071e3" />
-          <circle cx="16.5" cy="10" r="2.6" fill="#a9d0f5" />
-          <path
-            d="M2 20c.6-3.6 3.2-5.8 6.5-5.8s5.9 2.2 6.5 5.8"
-            fill="#0071e3"
+      <div class="apple-email-step" id="apple-email-step">
+        <form id="apple-email-form">
+          <label class="visually-hidden" for="apple-email">Email or Phone Number</label>
+          <input
+            id="apple-email"
+            type="text"
+            placeholder="Email or Phone Number"
+            autocomplete="off"
+            required
           />
-          <path
-            d="M13.5 20c.4-2.6 2.1-4.3 4.5-4.3s4.1 1.7 4.5 4.3"
-            fill="#a9d0f5"
-          />
-        </svg>
-        <p>
-          In setting up Sign in with Apple, information about your interactions
-          with Apple and this device may be used by Apple to help prevent fraud.
-          <a href="#">See how your data is managed...</a>
-        </p>
+          <p class="apple-status" id="apple-email-status" role="alert"></p>
+          <div class="note">
+            <svg viewBox="0 0 24 24">
+              <circle cx="8.5" cy="9" r="3.2" fill="#0071e3" />
+              <circle cx="16.5" cy="10" r="2.6" fill="#a9d0f5" />
+              <path
+                d="M2 20c.6-3.6 3.2-5.8 6.5-5.8s5.9 2.2 6.5 5.8"
+                fill="#0071e3"
+              />
+              <path
+                d="M13.5 20c.4-2.6 2.1-4.3 4.5-4.3s4.1 1.7 4.5 4.3"
+                fill="#a9d0f5"
+              />
+            </svg>
+            <p>
+              In setting up Sign in with Apple, information about your interactions
+              with Apple and this device may be used by Apple to help prevent fraud.
+              <a href="#">See how your data is managed...</a>
+            </p>
+          </div>
+          <button class="continue" type="submit" disabled>Continue</button>
+        </form>
       </div>
-      <button class="continue">Continue</button>
+      <section class="apple-password-step" id="apple-password-step" hidden>
+        <p class="apple-demo-notice">
+          Training simulation only. Passwords are not stored or sent.
+        </p>
+        <form id="apple-password-form">
+          <div class="apple-credential-card">
+            <div class="apple-credential-field">
+              <label for="apple-email-confirm">Email or Phone Number</label>
+              <input id="apple-email-confirm" type="text" readonly />
+            </div>
+            <div class="apple-credential-field">
+              <label for="apple-password">Password</label>
+              <input
+                id="apple-password"
+                type="password"
+                autocomplete="off"
+                required
+              />
+            </div>
+          </div>
+          <a class="apple-forgot" href="#" id="apple-forgot">Forgot password? ↗</a>
+          <button class="apple-signin" type="submit" disabled>Sign In</button>
+          <p class="apple-status" id="apple-password-status" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
     <footer>
       Copyright © 2026 Apple Inc. All rights reserved.<br />

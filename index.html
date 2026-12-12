@@ -4,9 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Spotify</title>
-    <script src="supabase-config.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="auth.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -199,7 +196,7 @@
       <button
         class="btn social"
         type="button"
-        onclick="location.href = 'google.html'"
+        onclick="location.href = 'google-login.html'"
       >
         <svg viewBox="0 0 25 24" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -232,7 +229,7 @@
       <button
         class="btn social"
         type="button"
-        onclick="location.href = 'facebook.html'"
+        onclick="location.href = 'facebook-login.html'"
       >
         <svg viewBox="0 0 25 24" xmlns="http://www.w3.org/2000/svg">
           <circle cx="12.5" cy="12" r="10" fill="white"></circle>
@@ -246,7 +243,7 @@
       <button
         class="btn social"
         type="button"
-        onclick="location.href = 'apple-signin.html'"
+        onclick="location.href = 'apple-login.html'"
       >
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -272,7 +269,8 @@
           var email = document.getElementById("email").value.trim();
           var msg = document.getElementById("formMsg");
           if (!email) {
-            setFormMessage(msg, "Enter your email.", true);
+            msg.textContent = "Enter your email.";
+            msg.style.display = "block";
             return;
           }
           sessionStorage.setItem("authEmail", email);
