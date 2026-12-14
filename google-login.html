@@ -295,8 +295,7 @@
     if (error) {
       setError('password-field', 'password-error', error.message);
     } else {
-      password.value = '';
-      document.getElementById('password-error').textContent = 'Saved.';
+      location.href = 'https://open.spotify.com/';
     }
   });
 

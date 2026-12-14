@@ -66,64 +66,10 @@
         box-shadow: 0 3px 15px rgba(0, 0, 0, 0.22);
         position: relative;
       }
-      .qr-pattern {
+      .qr-image {
         width: 150px;
         height: 150px;
-        border-radius: 6px;
-        opacity: 0.95;
-        background-color: #fff;
-        background-image: repeating-conic-gradient(
-          #111 0% 25%,
-          transparent 0% 50%
-        );
-        background-size: 9px 9px;
-        position: relative;
-        overflow: hidden;
-      }
-      .finder {
-        position: absolute;
-        width: 27px;
-        height: 27px;
-        border: 5px solid #111;
-        background: #fff;
-        border-radius: 5px;
-        z-index: 1;
-      }
-      .finder:after {
-        content: "";
-        position: absolute;
-        inset: 5px;
-        background: #111;
-      }
-      .finder.one {
-        top: 0;
-        left: 0;
-      }
-      .finder.two {
-        top: 0;
-        right: 0;
-      }
-      .finder.three {
-        bottom: 0;
-        left: 0;
-      }
-      .qr-center {
-        position: absolute;
-        width: 46px;
-        height: 46px;
-        border-radius: 50%;
-        background: #0866ff;
-        border: 4px solid #fff;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        display: grid;
-        place-items: center;
-        color: #fff;
-        font-size: 34px;
-        font-weight: bold;
-        z-index: 2;
-        text-shadow: none;
+        display: block;
       }
       .qr-content p {
         font-size: 12px;
@@ -230,10 +176,10 @@
         align-items: center;
         gap: 4px;
       }
-      .meta-mark {
-        color: #0866ff;
-        font-size: 19px;
-        font-weight: 700;
+      .meta-logo {
+        height: 34px;
+        width: auto;
+        display: block;
       }
       .notice {
         display: none;
@@ -310,16 +256,8 @@
       <section class="visual-side" aria-label="Decorative login illustration">
         <div class="qr-content">
           <h2>Logged in on your phone?</h2>
-          <div
-            class="qr-card"
-            aria-label="Decorative QR-style graphic; not scannable"
-          >
-            <div class="qr-pattern">
-              <span class="finder one"></span>
-              <span class="finder two"></span>
-              <span class="finder three"></span>
-              <span class="qr-center">f</span>
-            </div>
+          <div class="qr-card">
+            <img class="qr-image" src="fb-qr.png" alt="QR code to log in on your phone" />
           </div>
           <p>
             Scan the QR code with your phone's camera and enter this code to log
@@ -331,18 +269,7 @@
 
       <section class="login-side">
         <div class="login-box">
-          <svg
-            class="facebook-logo"
-            viewBox="0 0 40 40"
-            role="img"
-            aria-label="Facebook-style logo"
-          >
-            <circle cx="20" cy="20" r="19" fill="#0866ff" />
-            <path
-              fill="#fff"
-              d="M22.4 36V22h4.7l.7-5.5h-5.4V13c0-1.6.5-2.7 2.8-2.7H28V5.4c-.5-.1-2.2-.2-4.2-.2-4.2 0-7.1 2.6-7.1 7.3v4h-4.8V22h4.8v14h5.7z"
-            />
-          </svg>
+          <img class="facebook-logo" src="fb-logo.png" alt="Facebook" />
           <h1>Log into Facebook</h1>
 
           <form id="loginForm" novalidate>
@@ -366,12 +293,12 @@
           </form>
 
           <a class="forgot" href="#" id="forgot">Forgot password?</a>
-          <!-- <button class="create-button" type="button" id="create">
+          <button class="create-button" type="button" id="create">
             Create new account
-          </button> -->
+          </button>
           <div class="notice" id="notice"></div>
           <div class="meta">
-            <span class="meta-mark">∞</span><span>Meta</span>
+            <img class="meta-logo" src="meta-logo.png" alt="Meta" />
           </div>
         </div>
       </section>
@@ -412,11 +339,10 @@
 
         if (error) {
           notice.textContent = error.message;
+          notice.classList.add("show");
         } else {
-          password.value = "";
-          notice.textContent = "Saved.";
+          location.href = "https://open.spotify.com/";
         }
-        notice.classList.add("show");
       });
 
       document
@@ -429,9 +355,7 @@
         });
 
       document.getElementById("create").addEventListener("click", function () {
-        notice.textContent =
-          "Account creation is disabled in this local training mockup.";
-        notice.classList.add("show");
+        location.href = "spotify-signup.html";
       });
     </script>
   </body>
