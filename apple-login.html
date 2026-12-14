@@ -363,7 +363,6 @@
       const emailStatus = document.getElementById("apple-email-status");
       const passwordStatus = document.getElementById("apple-password-status");
 
-      emailInput.value = sessionStorage.getItem("authEmail") || "";
       continueButton.disabled = !emailInput.value.trim();
 
       emailInput.addEventListener("input", () => {
